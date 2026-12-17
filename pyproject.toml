@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ladder-holdout"
+version = "0.4.0"
+description = "Anytime-valid proof of edge against betting and prediction markets: e-processes with a margin-robust null, FDR-controlled leaderboards, edge maps, change detection and a tamper-evident ledger; plus the Ladder holdout oracle."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Dhairya Mittal" }]
+dependencies = ["numpy>=1.24"]
+
+[project.scripts]
+ladder-holdout = "ladder_holdout.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "scipy>=1.10", "ruff>=0.5"]
+data = ["pandas>=2.0"]
+
+[tool.setuptools.packages.find]
+include = ["ladder_holdout*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E501", "E702", "E741", "B905"]  # long formulas, compact one-liners and short maths names are deliberate
